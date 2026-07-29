@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.uth.runforce.ui.splash.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.uth.runforce.ui.auth.LoginFragment"
+        android:label="Iniciar sesión"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_login_to_forgotPassword"
+            app:destination="@id/forgotPasswordFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.uth.runforce.ui.auth.RegisterFragment"
+        android:label="Crear cuenta"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_register_to_otpVerify"
+            app:destination="@id/otpVerifyFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/otpVerifyFragment"
+        android:name="com.uth.runforce.ui.auth.OtpVerifyFragment"
+        android:label="Verificación OTP"
+        tools:layout="@layout/fragment_otp_verify">
+        <argument
+            android:name="correo"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_otpVerify_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordFragment"
+        android:name="com.uth.runforce.ui.auth.ForgotPasswordFragment"
+        android:label="Recuperar contraseña"
+        tools:layout="@layout/fragment_forgot_password">
+        <action
+            android:id="@+id/action_forgotPassword_to_resetPassword"
+            app:destination="@id/resetPasswordFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resetPasswordFragment"
+        android:name="com.uth.runforce.ui.auth.ResetPasswordFragment"
+        android:label="Restablecer contraseña"
+        tools:layout="@layout/fragment_reset_password">
+        <argument
+            android:name="correo"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_resetPassword_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.uth.runforce.ui.home.HomeFragment"
+        android:label="Inicio"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_corredores"
+            app:destination="@id/corredoresFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_home_to_notificaciones"
+            app:destination="@id/notificacionesFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/progresoFragment"
+        android:name="com.uth.runforce.ui.progreso.ProgresoFragment"
+        android:label="Progreso"
+        tools:layout="@layout/fragment_progreso">
+        <action
+            android:id="@+id/action_progreso_to_detalleActividad"
+            app:destination="@id/detalleActividadFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/rankingFragment"
+        android:name="com.uth.runforce.ui.ranking.RankingFragment"
+        android:label="Clasificación"
+        tools:layout="@layout/fragment_ranking" />
+
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="com.uth.runforce.ui.perfil.PerfilFragment"
+        android:label="Perfil"
+        tools:layout="@layout/fragment_perfil">
+        <action
+            android:id="@+id/action_perfil_to_editarPerfil"
+            app:destination="@id/editarPerfilFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_perfil_to_ajustes"
+            app:destination="@id/ajustesFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_perfil_to_estadisticas"
+            app:destination="@id/estadisticasFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editarPerfilFragment"
+        android:name="com.uth.runforce.ui.perfil.EditarPerfilFragment"
+        android:label="Editar perfil"
+        tools:layout="@layout/fragment_editar_perfil" />
+
+    <fragment
+        android:id="@+id/ajustesFragment"
+        android:name="com.uth.runforce.ui.ajustes.AjustesFragment"
+        android:label="Configuración"
+        tools:layout="@layout/fragment_ajustes">
+        <action
+            android:id="@+id/action_ajustes_to_editarPerfil"
+            app:destination="@id/editarPerfilFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/corredoresFragment"
+        android:name="com.uth.runforce.ui.corredores.CorredoresFragment"
+        android:label="Corredores"
+        tools:layout="@layout/fragment_corredores" />
+
+    <fragment
+        android:id="@+id/estadisticasFragment"
+        android:name="com.uth.runforce.ui.estadisticas.EstadisticasFragment"
+        android:label="Estadísticas"
+        tools:layout="@layout/fragment_estadisticas" />
+
+    <fragment
+        android:id="@+id/notificacionesFragment"
+        android:name="com.uth.runforce.ui.notificaciones.NotificacionesFragment"
+        android:label="Notificaciones"
+        tools:layout="@layout/fragment_notificaciones" />
+
+    <fragment
+        android:id="@+id/detalleActividadFragment"
+        android:name="com.uth.runforce.ui.progreso.DetalleActividadFragment"
+        android:label="Detalle de actividad"
+        tools:layout="@layout/fragment_detalle_actividad">
+        <argument
+            android:name="carreraId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/countdownFragment"
+        android:name="com.uth.runforce.ui.carrera.CountdownFragment"
+        android:label="Preparando carrera"
+        tools:layout="@layout/fragment_countdown">
+        <action
+            android:id="@+id/action_countdown_to_carreraActiva"
+            app:destination="@id/carreraActivaFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/carreraActivaFragment"
+        android:name="com.uth.runforce.ui.carrera.CarreraActivaFragment"
+        android:label="Carrera activa"
+        tools:layout="@layout/fragment_carrera_activa">
+        <action
+            android:id="@+id/action_carreraActiva_to_resumen"
+            app:destination="@id/resumenCarreraFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resumenCarreraFragment"
+        android:name="com.uth.runforce.ui.carrera.ResumenCarreraFragment"
+        android:label="Resumen de carrera"
+        tools:layout="@layout/fragment_resumen_carrera" />
+
+</navigation>

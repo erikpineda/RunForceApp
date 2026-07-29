@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rf_bg">
+
+    <fragment
+        android:id="@+id/mapaCarrera"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip_overlay"
+            android:fontFamily="@font/inter_semibold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:text="●  GPS activo"
+            android:textColor="@color/white"
+            android:textSize="10.5sp" />
+
+        <ImageView
+            android:id="@+id/btnDescartar"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_icon_btn_overlay"
+            android:contentDescription="@string/descartar_carrera"
+            android:padding="7dp"
+            android:src="@drawable/ic_hamburger" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_gradient_bottom_overlay"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="34dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/textKm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/barlow_condensed_extrabold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="0.00"
+            android:textColor="@color/rf_text"
+            android:textSize="50sp" />
+
+        <TextView
+            android:id="@+id/textEtiquetaKm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_semibold"
+            android:gravity="center"
+            android:letterSpacing="0.05"
+            android:text="KILÓMETROS"
+            android:textColor="@color/rf_dim"
+            android:textSize="9.5sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="14dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textTiempo"
+                    style="@style/TextAppearance.RunForce.StatNum"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00:00"
+                    android:textSize="17sp" />
+
+                <TextView
+                    style="@style/TextAppearance.RunForce.StatLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Tiempo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textRitmo"
+                    style="@style/TextAppearance.RunForce.StatNum"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0'00&quot;"
+                    android:textSize="17sp" />
+
+                <TextView
+                    style="@style/TextAppearance.RunForce.StatLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Ritmo /km" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textKcal"
+                    style="@style/TextAppearance.RunForce.StatNum"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textSize="17sp" />
+
+                <TextView
+                    style="@style/TextAppearance.RunForce.StatLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Kcal" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnPausar"
+                style="@style/RunForce.Button.Outline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingVertical="12dp"
+                android:text="Pausar" />
+
+            <TextView
+                android:id="@+id/btnDetener"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_btn_danger"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:gravity="center"
+                android:letterSpacing="0.02"
+                android:paddingVertical="12dp"
+                android:text="Detener"
+                android:textColor="@color/white"
+                android:textSize="15.5sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta RunForce (mockup) -->
+    <color name="rf_bg">#0E1013</color>
+    <color name="rf_surface">#191C21</color>
+    <color name="rf_surface2">#22262D</color>
+    <color name="rf_line">#14FFFFFF</color>
+    <color name="rf_text">#F2F4F6</color>
+    <color name="rf_dim">#8A919B</color>
+    <color name="rf_accent">#C6FF3D</color>
+    <color name="rf_accent_dim">#29C6FF3D</color>
+    <color name="rf_blue">#4D8DFF</color>
+    <color name="rf_danger">#FF5C5C</color>
+    <color name="rf_gold">#F4C542</color>
+    <color name="rf_silver">#C7CDD6</color>
+    <color name="rf_bronze">#D98E5B</color>
+    <color name="rf_whatsapp_bg">#2225D366</color>
+    <color name="rf_whatsapp_border">#5525D366</color>
+    <color name="rf_whatsapp_text">#4CE28C</color>
+    <color name="rf_danger_dim">#29FF5C5C</color>
+    <color name="rf_blue_dim">#294D8DFF</color>
+    <color name="rf_gold_border">#66F4C542</color>
+    <color name="rf_silver_border">#66C7CDD6</color>
+    <color name="rf_bronze_border">#66D98E5B</color>
+    <color name="rf_overlay">#8C000000</color>
+</resources>

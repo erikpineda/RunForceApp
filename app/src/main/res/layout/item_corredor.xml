@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_card_flat"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="11dp">
+
+    <TextView
+        android:id="@+id/textIniciales"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_icon_circle_surface2"
+        android:fontFamily="@font/barlow_condensed_bold"
+        android:gravity="center"
+        android:textColor="@color/rf_text"
+        android:textSize="12sp"
+        tools:text="JR" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/textNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_semibold"
+            android:textColor="@color/rf_text"
+            android:textSize="12sp"
+            tools:text="Jorge Ramírez" />
+
+        <TextView
+            android:id="@+id/textPais"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/inter_regular"
+            android:textColor="@color/rf_dim"
+            android:textSize="10sp"
+            tools:text="Honduras" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/chipAgregar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chip"
+        android:fontFamily="@font/inter_regular"
+        android:paddingHorizontal="11dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/rf_accent"
+        android:textSize="10.5sp"
+        android:textStyle="bold"
+        tools:text="Agregar" />
+
+</LinearLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:elevation="10dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="13dp">
+
+    <FrameLayout
+        android:id="@+id/iconoBubble"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_icon_circle_accent_dim">
+
+        <ImageView
+            android:id="@+id/iconoTipo"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_notif_success" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/textMensaje"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="11dp"
+        android:layout_weight="1"
+        android:fontFamily="@font/inter_semibold"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="4"
+        android:textColor="@color/rf_text"
+        android:textSize="12.5sp" />
+
+</LinearLayout>

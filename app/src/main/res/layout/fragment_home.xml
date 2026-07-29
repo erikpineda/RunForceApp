@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rf_bg">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="18dp"
+            android:paddingTop="18dp">
+
+        <!-- Topbar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_regular"
+                    android:text="Hola,"
+                    android:textColor="@color/rf_dim"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/textNombreUsuario"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_bold"
+                    android:textColor="@color/rf_text"
+                    android:textSize="21sp"
+                    tools:text="Daniela" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnAmigos"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/amigos"
+                android:padding="7dp"
+                android:src="@drawable/ic_people" />
+
+            <ImageView
+                android:id="@+id/btnNotificaciones"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/notificaciones"
+                android:padding="7dp"
+                android:src="@drawable/ic_bell" />
+        </LinearLayout>
+
+        <!-- Meta semanal -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="13dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/inter_regular"
+                    android:text="Meta semanal"
+                    android:textColor="@color/rf_dim"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/chipPorcentaje"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip"
+                    android:fontFamily="@font/inter_regular"
+                    android:paddingHorizontal="11dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/rf_accent"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold"
+                    tools:text="70%" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.uth.runforce.ui.widget.CircularProgressView
+                    android:id="@+id/ringMetaSemanal"
+                    android:layout_width="58dp"
+                    android:layout_height="58dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textKmSemana"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/barlow_condensed_extrabold"
+                        android:textColor="@color/rf_text"
+                        android:textSize="24sp"
+                        tools:text="17.5 / 25 km" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/inter_semibold"
+                        android:letterSpacing="0.05"
+                        android:text="ESTA SEMANA"
+                        android:textColor="@color/rf_dim"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Kcal / Racha -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_flat"
+                android:orientation="vertical"
+                android:padding="11dp">
+
+                <TextView
+                    android:id="@+id/textKcal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_extrabold"
+                    android:textColor="@color/rf_text"
+                    android:textSize="19sp"
+                    tools:text="1,240" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:letterSpacing="0.05"
+                    android:text="KCAL"
+                    android:textColor="@color/rf_dim"
+                    android:textSize="9.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_flat"
+                android:orientation="vertical"
+                android:padding="11dp">
+
+                <TextView
+                    android:id="@+id/textRacha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/barlow_condensed_extrabold"
+                    android:textColor="@color/rf_text"
+                    android:textSize="19sp"
+                    tools:text="6" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/inter_semibold"
+                    android:letterSpacing="0.05"
+                    android:text="DÍAS RACHA"
+                    android:textColor="@color/rf_dim"
+                    android:textSize="9.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Última ruta -->
+        <LinearLayout
+            android:id="@+id/cardUltimaRuta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card_flat"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="11dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textUltimaRutaTitulo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/rf_text"
+                    android:textSize="11.5sp"
+                    tools:text="Última ruta · Parque La Leona" />
+
+                <TextView
+                    android:id="@+id/textUltimaRutaDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/inter_regular"
+                    android:textColor="@color/rf_dim"
+                    android:textSize="10sp"
+                    tools:text="4.2 km · hace 2 días" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="52dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_map_placeholder" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textSinCarreras"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card_flat"
+            android:fontFamily="@font/inter_regular"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="Aún no registras carreras. ¡Presiona + para empezar!"
+            android:textColor="@color/rf_dim"
+            android:textSize="11.5sp"
+            android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

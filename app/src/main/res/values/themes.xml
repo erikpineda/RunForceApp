@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- RunForce usa siempre tema oscuro deportivo, sin variante clara -->
+    <style name="Base.Theme.RunForce" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/rf_accent</item>
+        <item name="colorOnPrimary">@color/rf_bg</item>
+        <item name="colorSecondary">@color/rf_blue</item>
+        <item name="colorSurface">@color/rf_surface</item>
+        <item name="colorOnSurface">@color/rf_text</item>
+        <item name="colorError">@color/rf_danger</item>
+        <item name="android:windowBackground">@color/rf_bg</item>
+        <item name="android:statusBarColor">@color/rf_bg</item>
+        <item name="android:navigationBarColor">@color/rf_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:textColor">@color/rf_text</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+    </style>
+
+    <style name="Theme.RunForce" parent="Base.Theme.RunForce" />
+</resources>

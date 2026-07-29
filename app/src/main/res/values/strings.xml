@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">RunForce</string>
+
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_progreso">Progreso</string>
+    <string name="nav_ranking">Ranking</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="nav_nueva_carrera">Nueva carrera</string>
+
+    <string name="tagline">Corre. Compite. Comparte.</string>
+
+    <string name="proximamente">Próximamente</string>
+    <string name="volver">Volver</string>
+    <string name="notificaciones">Notificaciones</string>
+    <string name="amigos">Amigos</string>
+    <string name="ajustes">Ajustes</string>
+    <string name="estadisticas">Estadísticas</string>
+    <string name="editar_foto">Editar foto de perfil</string>
+    <string name="eliminar_carrera">Eliminar carrera</string>
+    <string name="compartir">Compartir</string>
+    <string name="mostrar_password">Mostrar contraseña</string>
+    <string name="revisa_spam">¿No lo encuentras? Revisa tu carpeta de spam.</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="descartar_carrera">Descartar carrera</string>
+    <string name="error_generico">Ocurrió un error inesperado.</string>
+    <string name="error_conexion">No se pudo conectar. Revisa tu conexión a internet.</string>
+
+
+    <string name="google_web_client_id" translatable="false">1013461790400-1itn3382r4oq7led312e1d7nqbumr2j9.apps.googleusercontent.com</string>
+
+    <string name="google_maps_api_key" translatable="false">AIzaSyBBn7NcrtWz3yktdx6Py7JwND1Yw_hQRIw</string>
+
+    <!-- Reemplazar con el App ID real de OneSignal (Settings -> Keys & IDs en el dashboard). -->
+    <string name="onesignal_app_id" translatable="false">REEMPLAZAR_CON_ONESIGNAL_APP_ID</string>
+</resources>

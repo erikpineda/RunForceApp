@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/rf_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnVolver"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/volver"
+                android:padding="8dp"
+                android:src="@drawable/ic_chevron_left" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:gravity="center"
+                android:text="Editar perfil"
+                android:textColor="@color/rf_text"
+                android:textSize="18sp" />
+
+            <View
+                android:layout_width="30dp"
+                android:layout_height="30dp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/textIniciales"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="@drawable/bg_icon_circle_surface2"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:gravity="center"
+                android:textColor="@color/rf_text"
+                android:textSize="24sp"
+                tools:text="DM" />
+
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/btnCambiarFoto"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_btn_primary_circle"
+                android:contentDescription="@string/editar_foto"
+                android:padding="6dp"
+                android:src="@drawable/ic_camera" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/RunForce.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="6dp"
+            android:text="Nombre completo" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_field"
+            android:orientation="horizontal"
+            android:paddingHorizontal="13dp">
+
+            <EditText
+                android:id="@+id/inputNombre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:fontFamily="@font/inter_regular"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLines="1"
+                android:paddingVertical="11dp"
+                android:textColor="@color/rf_text"
+                android:textColorHint="@color/rf_dim"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/RunForce.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:text="País" />
+
+        <LinearLayout
+            android:id="@+id/fieldPais"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_field"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="13dp"
+            android:paddingVertical="11dp">
+
+            <TextView
+                android:id="@+id/textPaisSeleccionado"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter_regular"
+                android:text="Selecciona tu país"
+                android:textColor="@color/rf_dim"
+                android:textSize="12.5sp" />
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_chevron_down" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/RunForce.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:text="Peso (kg) — opcional" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_field"
+            android:orientation="horizontal"
+            android:paddingHorizontal="13dp">
+
+            <EditText
+                android:id="@+id/inputPeso"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:fontFamily="@font/inter_regular"
+                android:hint="70.0"
+                android:inputType="numberDecimal"
+                android:maxLines="1"
+                android:paddingVertical="11dp"
+                android:textColor="@color/rf_text"
+                android:textColorHint="@color/rf_dim"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/inter_regular"
+            android:text="Con tu peso, RunForce calcula tus calorías con más precisión."
+            android:textColor="@color/rf_dim"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btnGuardar"
+            style="@style/RunForce.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Guardar cambios" />
+
+    </LinearLayout>
+</ScrollView>
