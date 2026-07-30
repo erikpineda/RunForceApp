@@ -9,6 +9,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.core.content.ContextCompat;
 
 import com.onesignal.OneSignal;
+import com.onesignal.user.subscriptions.IPushSubscriptionObserver;
+import com.onesignal.user.subscriptions.PushSubscriptionChangedState;
 import com.uth.runforce.RunForceApplication;
 import com.uth.runforce.model.request.DispositivoRequest;
 import com.uth.runforce.network.ApiClient;
@@ -43,7 +45,7 @@ public final class OneSignalUtils {
             return;
         }
         String playerId = OneSignal.getUser().getPushSubscription().getId();
-        if (playerId == null || playerId.isEmpty()) {
+        if (playerId == null || playerId.isEmpty() || playerId.startsWith("local-")) {
             return;
         }
         ApiClient.getApiService(context)
@@ -51,13 +53,33 @@ public final class OneSignalUtils {
                 .enqueue(new Callback<Void>() {
                     @Override
                     public void onResponse(Call<Void> call, Response<Void> response) {
-                        // sin acción: registro en segundo plano, no bloquea el flujo del usuario
+                        // registro exitoso en backend
                     }
 
                     @Override
                     public void onFailure(Call<Void> call, Throwable t) {
-                        // sin conexión: se reintenta en el próximo arranque de la app
+                        // fallo: se reintentará en el próximo cambio de estado o arranque
                     }
                 });
+    }
+
+    /**
+     * Configura un observador silencioso que sincroniza el ID de OneSignal con el backend
+     * en cuanto el dispositivo queda suscrito correctamente.
+     */
+    public static void inicializarObservadorSincronizacion(Context context) {
+        if (!RunForceApplication.isOneSignalListo()) return;
+
+        OneSignal.getUser().getPushSubscription().addObserver(new IPushSubscriptionObserver() {
+            @Override
+            public void onPushSubscriptionChange(PushSubscriptionChangedState state) {
+                if (state.getCurrent().getOptedIn()) {
+                    registrarDispositivo(context);
+                }
+            }
+        });
+
+        // Registro inicial si ya tiene ID
+        registrarDispositivo(context);
     }
 }

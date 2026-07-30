@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 
 import androidx.activity.result.ActivityResult;
@@ -89,20 +90,24 @@ public class LoginFragment extends Fragment {
     }
 
     private void onGoogleSignInResult(ActivityResult result) {
+        Log.d("LoginFragment", "Google Sign-In result code: " + result.getResultCode());
         if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+            Log.w("LoginFragment", "Google Sign-In cancelado o fallido");
             return;
         }
         Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(result.getData());
         try {
             GoogleSignInAccount cuenta = task.getResult(ApiException.class);
             String idToken = cuenta.getIdToken();
+            Log.d("LoginFragment", "Google Sign-In exitoso, token obtenido: " + (idToken != null));
             if (idToken == null) {
                 mostrarError("No se pudo obtener el token de Google. Intenta de nuevo.");
                 return;
             }
             enviarTokenGoogleAlBackend(idToken);
         } catch (ApiException e) {
-            mostrarError("No se pudo iniciar sesión con Google. Intenta de nuevo.");
+            Log.e("LoginFragment", "Error en Google Sign-In: Código " + e.getStatusCode(), e);
+            mostrarError("Error Google (" + e.getStatusCode() + "). Revisa tu SHA-1 y configuración.");
         }
     }
 

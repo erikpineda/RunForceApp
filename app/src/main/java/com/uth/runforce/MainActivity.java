@@ -70,6 +70,8 @@ public class MainActivity extends AppCompatActivity {
         navController.addOnDestinationChangedListener((controller, destination, arguments) ->
                 onDestinationChanged(destination));
 
+        OneSignalUtils.inicializarObservadorSincronizacion(this);
+
         if (TokenManager.getInstance(this).hasSession()) {
             OneSignalUtils.solicitarPermisoYRegistrar(this, permisoNotificacionesLauncher);
         }

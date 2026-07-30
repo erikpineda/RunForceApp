@@ -26,10 +26,10 @@
     <string name="error_conexion">No se pudo conectar. Revisa tu conexión a internet.</string>
 
 
-    <string name="google_web_client_id" translatable="false">1013461790400-1itn3382r4oq7led312e1d7nqbumr2j9.apps.googleusercontent.com</string>
+    <string name="google_web_client_id" translatable="false">505440264949-4956qffpf6vr261cn9dcf1to8err5jt3.apps.googleusercontent.com</string>
 
     <string name="google_maps_api_key" translatable="false">AIzaSyBBn7NcrtWz3yktdx6Py7JwND1Yw_hQRIw</string>
 
     <!-- Reemplazar con el App ID real de OneSignal (Settings -> Keys & IDs en el dashboard). -->
-    <string name="onesignal_app_id" translatable="false">REEMPLAZAR_CON_ONESIGNAL_APP_ID</string>
+    <string name="onesignal_app_id" translatable="false">5c4a41b5-9140-4911-8b78-48ea06f122a6</string>
 </resources>
