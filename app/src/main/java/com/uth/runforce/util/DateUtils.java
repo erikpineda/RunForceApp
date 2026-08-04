@@ -13,23 +13,54 @@ public final class DateUtils {
     }
 
     /**
-     * Parsea fechas ISO 8601 en UTC devueltas por el backend, ej. "2026-01-15T10:30:00Z".
+     * Parsea fechas ISO 8601 devueltas por el backend. El backend usa
+     * USE_TZ=True con TIME_ZONE='America/Tegucigalpa', así que en vez de UTC
+     * con 'Z' (ej. "2026-01-15T10:30:00Z") en realidad manda la hora local
+     * con desplazamiento (ej. "2026-01-15T10:30:00.734215-06:00", con
+     * microsegundos) — se prueban ambas formas, con o sin fracción de
+     * segundos y con 'Z' o con desplazamiento numérico.
      */
     public static Date parseIso(String iso) {
         if (iso == null) {
             return null;
         }
-        String[] patrones = {"yyyy-MM-dd'T'HH:mm:ss'Z'", "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"};
+        String normalizado = normalizarFraccionSegundos(iso);
+        String[] patrones = {
+                "yyyy-MM-dd'T'HH:mm:ss'Z'",
+                "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+                "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+                "yyyy-MM-dd'T'HH:mm:ssXXX",
+        };
         for (String patron : patrones) {
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat(patron, Locale.US);
-                sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
-                return sdf.parse(iso);
+                if (patron.endsWith("'Z'")) {
+                    sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+                }
+                return sdf.parse(normalizado);
             } catch (ParseException ignored) {
                 // intenta con el siguiente patrón
             }
         }
         return null;
+    }
+
+    /**
+     * SimpleDateFormat solo entiende fracciones de segundo de exactamente 3
+     * dígitos (milisegundos); el backend a veces manda 6 (microsegundos) o
+     * ninguno. Se recorta/rellena a 3 dígitos antes de parsear.
+     */
+    private static String normalizarFraccionSegundos(String iso) {
+        int punto = iso.indexOf('.');
+        if (punto == -1) {
+            return iso;
+        }
+        int finFraccion = punto + 1;
+        while (finFraccion < iso.length() && Character.isDigit(iso.charAt(finFraccion))) {
+            finFraccion++;
+        }
+        String fraccion = (iso.substring(punto + 1, finFraccion) + "000").substring(0, 3);
+        return iso.substring(0, punto + 1) + fraccion + iso.substring(finFraccion);
     }
 
     /**
@@ -48,6 +79,13 @@ public final class DateUtils {
     public static String diaLocal(Date date) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         return sdf.format(date);
+    }
+
+    public static String fechaCorta(Date fecha) {
+        if (fecha == null) {
+            return "";
+        }
+        return new SimpleDateFormat("d MMM", new Locale("es")).format(fecha);
     }
 
     public static String tiempoRelativo(Date fecha) {

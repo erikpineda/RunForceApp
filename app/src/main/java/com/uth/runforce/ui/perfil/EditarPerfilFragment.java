@@ -92,6 +92,10 @@ public class EditarPerfilFragment extends Fragment {
             binding.inputPeso.setText(usuario.getPesoKg());
         }
 
+        if (usuario.getMetaSemanalKm() != null) {
+            binding.inputRachaSemanal.setText(usuario.getMetaSemanalKm());
+        }
+
         if (!TextUtils.isEmpty(usuario.getFotoUrl())) {
             binding.imgFoto.setVisibility(View.VISIBLE);
             Glide.with(this).load(ApiClient.urlAbsoluta(usuario.getFotoUrl())).transform(new CircleCrop()).into(binding.imgFoto);
@@ -216,6 +220,7 @@ public class EditarPerfilFragment extends Fragment {
     private void guardarCambios() {
         String nombre = binding.inputNombre.getText().toString().trim();
         String pesoTexto = binding.inputPeso.getText().toString().trim();
+        String rachaTexto = binding.inputRachaSemanal.getText().toString().trim();
 
         if (TextUtils.isEmpty(nombre)) {
             NotificationBanner.showError(requireActivity(), "El nombre no puede estar vacío.");
@@ -236,8 +241,25 @@ public class EditarPerfilFragment extends Fragment {
             }
         }
 
+        String metaSemanalKm = null;
+        if (!TextUtils.isEmpty(rachaTexto)) {
+            double metaValor;
+            try {
+                metaValor = Double.parseDouble(rachaTexto);
+            } catch (NumberFormatException e) {
+                NotificationBanner.showError(requireActivity(), "La racha semanal debe ser un número válido.");
+                return;
+            }
+            if (metaValor < 0.1) {
+                NotificationBanner.showError(requireActivity(), "La racha semanal debe ser mayor a 0 km.");
+                return;
+            }
+            metaSemanalKm = String.format(Locale.US, "%.2f", metaValor);
+        }
+
         setCargando(true);
-        PerfilUpdateRequest request = new PerfilUpdateRequest(nombre, paisSeleccionado.getCodigo(), pesoKg);
+        PerfilUpdateRequest request =
+                new PerfilUpdateRequest(nombre, paisSeleccionado.getCodigo(), pesoKg, metaSemanalKm);
         ApiClient.getApiService(requireContext()).actualizarPerfil(request).enqueue(new Callback<Usuario>() {
             @Override
             public void onResponse(@NonNull Call<Usuario> call, @NonNull Response<Usuario> response) {

@@ -52,6 +52,26 @@
                 android:textColor="@color/rf_dim"
                 android:textSize="11sp"
                 tools:text="Honduras" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/btnSeleccionarMes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_selector"
+                android:drawableEnd="@drawable/ic_chevron_down"
+                android:drawablePadding="4dp"
+                android:fontFamily="@font/inter_semibold"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:text="Este mes"
+                android:textColor="@color/rf_dim"
+                android:textSize="10.5sp" />
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView

@@ -24,6 +24,8 @@
     <string name="descartar_carrera">Descartar carrera</string>
     <string name="error_generico">Ocurrió un error inesperado.</string>
     <string name="error_conexion">No se pudo conectar. Revisa tu conexión a internet.</string>
+    <string name="periodo_anterior">Período anterior</string>
+    <string name="periodo_siguiente">Período siguiente</string>
 
 
     <string name="google_web_client_id" translatable="false">505440264949-4956qffpf6vr261cn9dcf1to8err5jt3.apps.googleusercontent.com</string>

@@ -2,11 +2,13 @@ package com.uth.runforce.ui.progreso;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -71,6 +73,7 @@ public class DetalleActividadFragment extends Fragment implements OnMapReadyCall
         binding.btnVolver.setOnClickListener(v -> NavHostFragment.findNavController(this).popBackStack());
         binding.btnEliminar.setOnClickListener(v -> confirmarEliminar());
         binding.btnCompartir.setOnClickListener(v -> compartir());
+        ajustarAlturaMapa();
 
         SupportMapFragment mapFragment = (SupportMapFragment)
                 getChildFragmentManager().findFragmentById(R.id.mapaDetalle);
@@ -79,6 +82,12 @@ public class DetalleActividadFragment extends Fragment implements OnMapReadyCall
         }
 
         cargarCarrera();
+    }
+
+    private void ajustarAlturaMapa() {
+        ViewGroup.LayoutParams params = binding.mapContainer.getLayoutParams();
+        params.height = getResources().getDisplayMetrics().heightPixels / 2;
+        binding.mapContainer.setLayoutParams(params);
     }
 
     private void cargarCarrera() {
@@ -160,7 +169,8 @@ public class DetalleActividadFragment extends Fragment implements OnMapReadyCall
     }
 
     private void dibujarRuta() {
-        if (googleMap == null || carrera.getRutaGeojson() == null || carrera.getRutaGeojson().size() < 2) {
+        if (googleMap == null || carrera == null
+                || carrera.getRutaGeojson() == null || carrera.getRutaGeojson().size() < 2) {
             return;
         }
         List<LatLng> latLngs = new ArrayList<>();
@@ -177,10 +187,22 @@ public class DetalleActividadFragment extends Fragment implements OnMapReadyCall
                 .color(ContextCompat.getColor(requireContext(), R.color.rf_accent))
                 .width(anchoPx));
         try {
-            googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 40));
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), paddingEncuadre()));
         } catch (IllegalStateException ignored) {
             // el mapa aún no tenía tamaño suficiente para encuadrar
         }
+    }
+
+    /**
+     * El padding de newLatLngBounds es en píxeles fijos; con el mapa ya
+     * ocupando media pantalla, un valor chico deja la ruta encuadrada
+     * demasiado cerca (llega borde a borde). Se calcula como una fracción
+     * del tamaño del contenedor para que el zoom por defecto deje margen
+     * alrededor de la ruta sin importar el tamaño de pantalla.
+     */
+    private int paddingEncuadre() {
+        int lado = Math.min(binding.mapContainer.getWidth(), binding.mapContainer.getHeight());
+        return lado > 0 ? Math.round(lado * 0.18f) : dp(60);
     }
 
     @Override
@@ -191,7 +213,7 @@ public class DetalleActividadFragment extends Fragment implements OnMapReadyCall
         } catch (Exception ignored) {
             // se usa el mapa por defecto si el estilo falla
         }
-        map.getUiSettings().setAllGesturesEnabled(false);
+        map.getUiSettings().setAllGesturesEnabled(true);
         map.getUiSettings().setZoomControlsEnabled(false);
         map.setOnMapLoadedCallback(this::dibujarRuta);
     }
@@ -231,13 +253,21 @@ public class DetalleActividadFragment extends Fragment implements OnMapReadyCall
         binding.btnCompartir.setEnabled(false);
         String titulo = carrera.getTitulo() != null ? carrera.getTitulo() : "Mi carrera";
         double distanciaKm = UnidadesUtils.parseKm(carrera.getDistanciaKm());
-
         Activity activity = requireActivity();
+
+        if (googleMap != null) {
+            googleMap.snapshot(mapaBitmap -> generarYCompartir(activity, titulo, distanciaKm, mapaBitmap));
+        } else {
+            generarYCompartir(activity, titulo, distanciaKm, null);
+        }
+    }
+
+    private void generarYCompartir(Activity activity, String titulo, double distanciaKm, Bitmap mapaBitmap) {
         new Thread(() -> {
             try {
                 File archivo = ImagenCarreraGenerator.generar(
                         requireContext(), titulo, distanciaKm, carrera.getDuracionSeg(),
-                        carrera.getRitmoSegKm(), carrera.getCalorias(), carrera.getRutaGeojson());
+                        carrera.getRitmoSegKm(), carrera.getCalorias(), carrera.getRutaGeojson(), mapaBitmap);
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (binding != null) binding.btnCompartir.setEnabled(true);
                     lanzarSharesheet(activity, archivo);

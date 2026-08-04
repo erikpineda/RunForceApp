@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "505440264949",
+    "project_id": "runforceapp",
+    "storage_bucket": "runforceapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:505440264949:android:fa05c95e4a25cb16999bbc",
+        "android_client_info": {
+          "package_name": "com.uth.runforce"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "505440264949-tr0f5c9pm9n60lopvgkehgf0hpqvicto.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.uth.runforce",
+            "certificate_hash": "1f2d07933f9a49f9f4f3e9214e0a02d3020ab8fb"
+          }
+        },
+        {
+          "client_id": "505440264949-4956qffpf6vr261cn9dcf1to8err5jt3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAboq-MxxDThZ3Otz1hsNjhreUrFebNO6M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "505440264949-4956qffpf6vr261cn9dcf1to8err5jt3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

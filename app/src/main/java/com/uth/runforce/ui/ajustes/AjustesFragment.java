@@ -18,8 +18,14 @@ import com.uth.runforce.R;
 import com.uth.runforce.RunForceApplication;
 import com.uth.runforce.data.Preferencias;
 import com.uth.runforce.databinding.FragmentAjustesBinding;
+import com.uth.runforce.model.Usuario;
+import com.uth.runforce.network.ApiClient;
 import com.uth.runforce.ui.widget.NotificationBanner;
 import com.uth.runforce.util.OneSignalUtils;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class AjustesFragment extends Fragment {
 
@@ -46,15 +52,38 @@ public class AjustesFragment extends Fragment {
         binding.rowCuenta.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigate(R.id.action_ajustes_to_editarPerfil));
 
+        binding.rowCambiarPassword.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(R.id.action_ajustes_to_cambiarPassword));
+
         binding.rowIdioma.setOnClickListener(v ->
                 NotificationBanner.showInfo(requireActivity(), getString(R.string.proximamente)));
 
         binding.rowUnidades.setOnClickListener(v -> abrirSelectorUnidad());
         mostrarUnidadActual();
 
+        ocultarCambiarPasswordSiEsGoogle();
+
         pushHabilitado = Preferencias.notificacionesPushHabilitadas(requireContext());
         actualizarToggle();
         binding.toggleNotificacionesPush.setOnClickListener(v -> alternarPush());
+    }
+
+    private void ocultarCambiarPasswordSiEsGoogle() {
+        ApiClient.getApiService(requireContext()).me().enqueue(new Callback<Usuario>() {
+            @Override
+            public void onResponse(@NonNull Call<Usuario> call, @NonNull Response<Usuario> response) {
+                if (binding == null || !isAdded()) return;
+                if (response.isSuccessful() && response.body() != null
+                        && "google".equals(response.body().getProvider())) {
+                    binding.rowCambiarPassword.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<Usuario> call, @NonNull Throwable t) {
+                // sin conexión: se deja visible por defecto
+            }
+        });
     }
 
     private void mostrarUnidadActual() {

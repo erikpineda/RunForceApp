@@ -3,6 +3,7 @@ package com.uth.runforce.ui.carrera;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -106,7 +107,7 @@ public class ResumenCarreraFragment extends Fragment implements OnMapReadyCallba
         } catch (Exception ignored) {
             // se usa el mapa por defecto si el estilo falla
         }
-        map.getUiSettings().setAllGesturesEnabled(false);
+        map.getUiSettings().setAllGesturesEnabled(true);
         map.getUiSettings().setZoomControlsEnabled(false);
         // se espera a que el mapa termine de cargar para que tenga un tamaño
         // válido antes de encuadrar la ruta (evita el crash de "map size 0")
@@ -132,10 +133,26 @@ public class ResumenCarreraFragment extends Fragment implements OnMapReadyCallba
                 .width(anchoPx));
 
         try {
-            googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 40));
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), paddingEncuadre()));
         } catch (IllegalStateException ignored) {
             // el mapa aún no tenía tamaño suficiente para encuadrar; se deja el zoom por defecto
         }
+    }
+
+    /**
+     * El padding de newLatLngBounds es en píxeles fijos; un valor chico deja
+     * la ruta encuadrada demasiado cerca (llega borde a borde). Se calcula
+     * como una fracción del tamaño del contenedor para que el zoom por
+     * defecto deje margen alrededor de la ruta sin importar el tamaño de
+     * pantalla.
+     */
+    private int paddingEncuadre() {
+        int lado = Math.min(binding.mapContainer.getWidth(), binding.mapContainer.getHeight());
+        return lado > 0 ? Math.round(lado * 0.18f) : dp(60);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void volverAHome() {
@@ -191,19 +208,29 @@ public class ResumenCarreraFragment extends Fragment implements OnMapReadyCallba
         String titulo = binding.inputTitulo.getText().toString().trim();
         String tituloFinal = TextUtils.isEmpty(titulo) ? "Mi carrera" : titulo;
 
+        if (googleMap != null) {
+            googleMap.snapshot(mapaBitmap -> generarYCompartirWhatsapp(tituloFinal, mapaBitmap));
+        } else {
+            generarYCompartirWhatsapp(tituloFinal, null);
+        }
+    }
+
+    private void generarYCompartirWhatsapp(String tituloFinal, Bitmap mapaBitmap) {
         new Thread(() -> {
             try {
                 File archivo = ImagenCarreraGenerator.generar(
                         requireContext(), tituloFinal, estado.distanciaKm, estado.duracionSeg,
-                        estado.ritmoSegKm, estado.caloriasEstimadas, estado.puntos);
+                        estado.ritmoSegKm, estado.caloriasEstimadas, estado.puntos, mapaBitmap);
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    binding.btnCompartirWhatsapp.setEnabled(true);
+                    if (binding != null) binding.btnCompartirWhatsapp.setEnabled(true);
                     lanzarSharesheet(archivo);
                 });
             } catch (Exception e) {
                 new Handler(Looper.getMainLooper()).post(() -> {
-                    binding.btnCompartirWhatsapp.setEnabled(true);
-                    NotificationBanner.showError(requireActivity(), "No se pudo generar la imagen para compartir.");
+                    if (binding != null) binding.btnCompartirWhatsapp.setEnabled(true);
+                    if (isAdded()) {
+                        NotificationBanner.showError(requireActivity(), "No se pudo generar la imagen para compartir.");
+                    }
                 });
             }
         }).start();

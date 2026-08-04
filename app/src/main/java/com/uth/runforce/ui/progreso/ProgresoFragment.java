@@ -19,10 +19,12 @@ import com.uth.runforce.network.ApiErrorParser;
 import com.uth.runforce.ui.widget.NotificationBanner;
 import com.uth.runforce.util.DateUtils;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -31,10 +33,12 @@ import retrofit2.Response;
 public class ProgresoFragment extends Fragment {
 
     private static final int MAX_PAGINAS = 25;
+    private static final int MAX_SEMANAS_ATRAS = 3;
 
     private FragmentProgresoBinding binding;
     private ProgresoAdapter adapter;
     private String periodoActual = "semana";
+    private int desplazamiento = 0;
 
     public ProgresoFragment() {
         super(R.layout.fragment_progreso);
@@ -56,6 +60,8 @@ public class ProgresoFragment extends Fragment {
         binding.chipSemana.setOnClickListener(v -> seleccionarPeriodo("semana"));
         binding.chipMes.setOnClickListener(v -> seleccionarPeriodo("mes"));
         binding.chipAnio.setOnClickListener(v -> seleccionarPeriodo("anio"));
+        binding.btnPeriodoAnterior.setOnClickListener(v -> moverPeriodo(1));
+        binding.btnPeriodoSiguiente.setOnClickListener(v -> moverPeriodo(-1));
 
         cargarDatos();
     }
@@ -63,6 +69,7 @@ public class ProgresoFragment extends Fragment {
     private void seleccionarPeriodo(String periodo) {
         if (periodoActual.equals(periodo)) return;
         periodoActual = periodo;
+        desplazamiento = 0;
 
         binding.chipSemana.setSelected("semana".equals(periodo));
         binding.chipMes.setSelected("mes".equals(periodo));
@@ -75,42 +82,144 @@ public class ProgresoFragment extends Fragment {
         cargarDatos();
     }
 
+    private void moverPeriodo(int delta) {
+        int nuevo = desplazamiento + delta;
+        if (nuevo < 0) return;
+        if ("semana".equals(periodoActual) && nuevo > MAX_SEMANAS_ATRAS) return;
+        desplazamiento = nuevo;
+        cargarDatos();
+    }
+
     private int colorChip(boolean seleccionado) {
         return ContextCompat.getColor(requireContext(), seleccionado ? R.color.rf_accent : R.color.rf_dim);
     }
 
     private void cargarDatos() {
         binding.swipeRefresh.setRefreshing(true);
-        String desde = calcularDesde(periodoActual);
-        cargarPagina(1, desde, new ArrayList<>());
+        actualizarNavegador();
+        String[] rango = calcularRango(periodoActual, desplazamiento);
+        cargarPagina(1, rango, new ArrayList<>());
     }
 
-    private String calcularDesde(String periodo) {
-        Calendar cal = Calendar.getInstance();
+    private void actualizarNavegador() {
+        boolean puedeAvanzar = desplazamiento > 0;
+        binding.btnPeriodoSiguiente.setEnabled(puedeAvanzar);
+        binding.btnPeriodoSiguiente.setAlpha(puedeAvanzar ? 1f : 0.35f);
+
+        boolean puedeRetroceder = !"semana".equals(periodoActual) || desplazamiento < MAX_SEMANAS_ATRAS;
+        binding.btnPeriodoAnterior.setEnabled(puedeRetroceder);
+        binding.btnPeriodoAnterior.setAlpha(puedeRetroceder ? 1f : 0.35f);
+
+        switch (periodoActual) {
+            case "mes":
+                binding.textPeriodoRango.setVisibility(View.GONE);
+                binding.textPeriodoActual.setText(capitalizar(etiquetaMes(desplazamiento)));
+                break;
+            case "anio":
+                binding.textPeriodoRango.setVisibility(View.GONE);
+                binding.textPeriodoActual.setText(etiquetaAnio(desplazamiento));
+                break;
+            case "semana":
+            default:
+                binding.textPeriodoActual.setText(etiquetaSemanaRelativa(desplazamiento));
+                binding.textPeriodoRango.setVisibility(View.VISIBLE);
+                binding.textPeriodoRango.setText(etiquetaRangoSemana(desplazamiento));
+                break;
+        }
+    }
+
+    /**
+     * Calcula el rango [desde, hasta] (ambos inclusive) del período
+     * seleccionado: la semana calendario de lunes a domingo, el mes
+     * calendario, o el año calendario, retrocediendo "desplazamiento"
+     * unidades desde el período actual.
+     */
+    private String[] calcularRango(String periodo, int desplazamiento) {
+        Calendar inicio;
+        Calendar fin;
+        switch (periodo) {
+            case "mes":
+                inicio = medianoche(Calendar.getInstance());
+                inicio.add(Calendar.MONTH, -desplazamiento);
+                inicio.set(Calendar.DAY_OF_MONTH, 1);
+                fin = (Calendar) inicio.clone();
+                fin.add(Calendar.MONTH, 1);
+                fin.add(Calendar.SECOND, -1);
+                break;
+            case "anio":
+                inicio = medianoche(Calendar.getInstance());
+                inicio.add(Calendar.YEAR, -desplazamiento);
+                inicio.set(Calendar.DAY_OF_YEAR, 1);
+                fin = (Calendar) inicio.clone();
+                fin.add(Calendar.YEAR, 1);
+                fin.add(Calendar.SECOND, -1);
+                break;
+            case "semana":
+            default:
+                inicio = lunesDeLaSemana(desplazamiento);
+                fin = (Calendar) inicio.clone();
+                fin.add(Calendar.DAY_OF_MONTH, 7);
+                fin.add(Calendar.SECOND, -1);
+                break;
+        }
+        return new String[]{DateUtils.formatIso(inicio.getTime()), DateUtils.formatIso(fin.getTime())};
+    }
+
+    private Calendar medianoche(Calendar base) {
+        Calendar cal = (Calendar) base.clone();
         cal.set(Calendar.HOUR_OF_DAY, 0);
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
-
-        switch (periodo) {
-            case "mes":
-                cal.set(Calendar.DAY_OF_MONTH, 1);
-                break;
-            case "anio":
-                cal.set(Calendar.DAY_OF_YEAR, 1);
-                break;
-            case "semana":
-            default:
-                int diaSemana = cal.get(Calendar.DAY_OF_WEEK);
-                int diasDesdeElLunes = (diaSemana == Calendar.SUNDAY) ? 6 : diaSemana - Calendar.MONDAY;
-                cal.add(Calendar.DAY_OF_MONTH, -diasDesdeElLunes);
-                break;
-        }
-        return DateUtils.formatIso(cal.getTime());
+        return cal;
     }
 
-    private void cargarPagina(int pagina, String desde, List<Carrera> acumulado) {
-        ApiClient.getApiService(requireContext()).carreras(pagina, desde, null)
+    private Calendar lunesDeLaSemana(int desplazamiento) {
+        Calendar cal = medianoche(Calendar.getInstance());
+        int diaSemana = cal.get(Calendar.DAY_OF_WEEK);
+        int diasDesdeElLunes = (diaSemana == Calendar.SUNDAY) ? 6 : diaSemana - Calendar.MONDAY;
+        cal.add(Calendar.DAY_OF_MONTH, -diasDesdeElLunes);
+        cal.add(Calendar.DAY_OF_MONTH, -7 * desplazamiento);
+        return cal;
+    }
+
+    private String etiquetaSemanaRelativa(int desplazamiento) {
+        switch (desplazamiento) {
+            case 0:
+                return "Esta semana";
+            case 1:
+                return "Hace 1 semana";
+            default:
+                return "Hace " + desplazamiento + " semanas";
+        }
+    }
+
+    private String etiquetaRangoSemana(int desplazamiento) {
+        Calendar lunes = lunesDeLaSemana(desplazamiento);
+        Calendar domingo = (Calendar) lunes.clone();
+        domingo.add(Calendar.DAY_OF_MONTH, 6);
+        return DateUtils.fechaCorta(lunes.getTime()) + " - " + DateUtils.fechaCorta(domingo.getTime());
+    }
+
+    private String etiquetaMes(int desplazamiento) {
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.MONTH, -desplazamiento);
+        return new SimpleDateFormat("MMMM yyyy", new Locale("es")).format(cal.getTime());
+    }
+
+    private String etiquetaAnio(int desplazamiento) {
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.YEAR, -desplazamiento);
+        return new SimpleDateFormat("yyyy", Locale.US).format(cal.getTime());
+    }
+
+    private String capitalizar(String texto) {
+        if (texto == null || texto.isEmpty()) return texto;
+        return Character.toUpperCase(texto.charAt(0)) + texto.substring(1);
+    }
+
+    private void cargarPagina(int pagina, String[] rango, List<Carrera> acumulado) {
+        ApiClient.getApiService(requireContext()).carreras(pagina, rango[0], rango[1])
                 .enqueue(new Callback<PagedResponse<Carrera>>() {
                     @Override
                     public void onResponse(@NonNull Call<PagedResponse<Carrera>> call,
@@ -125,7 +234,7 @@ public class ProgresoFragment extends Fragment {
                             acumulado.addAll(body.getResults());
                         }
                         if (body.getNext() != null && pagina < MAX_PAGINAS) {
-                            cargarPagina(pagina + 1, desde, acumulado);
+                            cargarPagina(pagina + 1, rango, acumulado);
                         } else {
                             finalizarCarga(acumulado);
                         }
@@ -147,7 +256,7 @@ public class ProgresoFragment extends Fragment {
             if (fechaA == null || fechaB == null) return 0;
             return fechaB.compareTo(fechaA);
         });
-        adapter.actualizar(carreras);
+        adapter.actualizar(carreras, periodoActual);
         binding.textVacio.setVisibility(carreras.isEmpty() ? View.VISIBLE : View.GONE);
         binding.recyclerProgreso.setVisibility(carreras.isEmpty() ? View.GONE : View.VISIBLE);
         binding.swipeRefresh.setRefreshing(false);

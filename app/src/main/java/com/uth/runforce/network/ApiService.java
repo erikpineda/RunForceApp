@@ -2,6 +2,7 @@ package com.uth.runforce.network;
 
 import com.uth.runforce.model.AccessTokenResponse;
 import com.uth.runforce.model.AuthTokens;
+import com.uth.runforce.model.CambiarPasswordResponse;
 import com.uth.runforce.model.Carrera;
 import com.uth.runforce.model.Corredor;
 import com.uth.runforce.model.EstadisticasComparativo;
@@ -14,6 +15,7 @@ import com.uth.runforce.model.Pais;
 import com.uth.runforce.model.RankingEntrada;
 import com.uth.runforce.model.Usuario;
 import com.uth.runforce.model.request.AmigoRequest;
+import com.uth.runforce.model.request.CambiarPasswordRequest;
 import com.uth.runforce.model.request.CarreraRequest;
 import com.uth.runforce.model.request.DispositivoRequest;
 import com.uth.runforce.model.request.GoogleLoginRequest;
@@ -82,6 +84,9 @@ public interface ApiService {
     @POST("usuarios/me/foto")
     Call<FotoResponse> subirFoto(@Part MultipartBody.Part foto);
 
+    @POST("usuarios/me/password")
+    Call<CambiarPasswordResponse> cambiarPassword(@Body CambiarPasswordRequest request);
+
     // ---- Estadísticas (JWT) ----
 
     @GET("estadisticas/comparativo")
@@ -120,7 +125,8 @@ public interface ApiService {
     Call<Void> agregarAmigo(@Body AmigoRequest request);
 
     @GET("ranking")
-    Call<List<RankingEntrada>> ranking(@Query("pais") String pais, @Query("periodo") String periodo);
+    Call<List<RankingEntrada>> ranking(@Query("pais") String pais, @Query("periodo") String periodo,
+                                        @Query("desplazamiento") int desplazamiento);
 
     // ---- Notificaciones (JWT) ----
 

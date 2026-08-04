@@ -40,6 +40,8 @@ import retrofit2.Response;
 public class LoginFragment extends Fragment {
 
     private static final String WEB_CLIENT_ID_PLACEHOLDER = "REEMPLAZAR_CON_WEB_CLIENT_ID";
+    private static final String KEY_CORREO = "correo_tecleado";
+    private static final String KEY_PASSWORD = "password_tecleado";
 
     private FragmentLoginBinding binding;
     private GoogleSignInClient googleSignInClient;
@@ -59,6 +61,11 @@ public class LoginFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentLoginBinding.bind(view);
+
+        if (savedInstanceState != null) {
+            binding.inputCorreo.setText(savedInstanceState.getString(KEY_CORREO, ""));
+            binding.inputPassword.setText(savedInstanceState.getString(KEY_PASSWORD, ""));
+        }
 
         PasswordToggleHelper.attach(binding.inputPassword, binding.btnTogglePassword);
 
@@ -182,6 +189,15 @@ public class LoginFragment extends Fragment {
 
     private void mostrarError(String mensaje) {
         NotificationBanner.showError(requireActivity(), mensaje);
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (binding != null) {
+            outState.putString(KEY_CORREO, binding.inputCorreo.getText().toString());
+            outState.putString(KEY_PASSWORD, binding.inputPassword.getText().toString());
+        }
     }
 
     @Override

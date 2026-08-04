@@ -45,6 +45,7 @@
         </LinearLayout>
 
         <FrameLayout
+            android:id="@+id/mapContainer"
             android:layout_width="match_parent"
             android:layout_height="150dp"
             android:layout_marginTop="14dp"
@@ -161,7 +162,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/barlow_condensed_bold"
                 android:letterSpacing="0.02"
-                android:text="Compartir en Estado de WhatsApp"
+                android:text="Compartir Carrera"
                 android:textColor="@color/rf_whatsapp_text"
                 android:textSize="15sp" />
         </LinearLayout>

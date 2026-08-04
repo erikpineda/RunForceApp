@@ -5,6 +5,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -19,7 +20,11 @@ import com.uth.runforce.network.ApiClient;
 import com.uth.runforce.network.ApiErrorParser;
 import com.uth.runforce.ui.widget.NotificationBanner;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -27,12 +32,15 @@ import retrofit2.Response;
 
 public class RankingFragment extends Fragment {
 
+    private static final int MESES_ATRAS_SELECCIONABLES = 12;
+
     private FragmentRankingBinding binding;
     private RankingAdapter adapter;
 
     private int miUsuarioId = -1;
     private String miPaisCodigo;
     private boolean filtrarPorPais = false;
+    private int desplazamiento = 0;
 
     public RankingFragment() {
         super(R.layout.fragment_ranking);
@@ -53,6 +61,7 @@ public class RankingFragment extends Fragment {
         binding.chipAmigos.setSelected(true);
         binding.chipAmigos.setOnClickListener(v -> seleccionarFiltro(false));
         binding.chipMiPais.setOnClickListener(v -> seleccionarFiltro(true));
+        binding.btnSeleccionarMes.setOnClickListener(v -> abrirSelectorMes());
 
         cargarUsuarioYRanking();
     }
@@ -116,12 +125,47 @@ public class RankingFragment extends Fragment {
         cargarRanking();
     }
 
+    private void abrirSelectorMes() {
+        List<String> opciones = new ArrayList<>();
+        Calendar cal = Calendar.getInstance();
+        SimpleDateFormat formato = new SimpleDateFormat("MMMM yyyy", new Locale("es"));
+        for (int i = 0; i <= MESES_ATRAS_SELECCIONABLES; i++) {
+            opciones.add(i == 0 ? "Este mes" : capitalizar(formato.format(cal.getTime())));
+            cal.add(Calendar.MONTH, -1);
+        }
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Selecciona el mes")
+                .setItems(opciones.toArray(new String[0]), (dialog, which) -> {
+                    desplazamiento = which;
+                    actualizarTextoSelectorMes();
+                    cargarRanking();
+                })
+                .show();
+    }
+
+    private void actualizarTextoSelectorMes() {
+        if (binding == null) return;
+        if (desplazamiento == 0) {
+            binding.btnSeleccionarMes.setText("Este mes");
+            return;
+        }
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.MONTH, -desplazamiento);
+        binding.btnSeleccionarMes.setText(capitalizar(new SimpleDateFormat("MMM yyyy", new Locale("es")).format(cal.getTime())));
+    }
+
+    private String capitalizar(String texto) {
+        if (texto == null || texto.isEmpty()) return texto;
+        return Character.toUpperCase(texto.charAt(0)) + texto.substring(1);
+    }
+
     private void cargarRanking() {
         if (binding != null) {
             binding.swipeRefresh.setRefreshing(true);
         }
         String pais = filtrarPorPais ? miPaisCodigo : null;
-        ApiClient.getApiService(requireContext()).ranking(pais, "mes").enqueue(new Callback<List<RankingEntrada>>() {
+        ApiClient.getApiService(requireContext()).ranking(pais, "mes", desplazamiento).enqueue(new Callback<List<RankingEntrada>>() {
             @Override
             public void onResponse(@NonNull Call<List<RankingEntrada>> call, @NonNull Response<List<RankingEntrada>> response) {
                 if (binding == null || !isAdded()) return;

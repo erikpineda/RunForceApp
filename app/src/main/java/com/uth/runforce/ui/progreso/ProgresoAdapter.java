@@ -50,17 +50,27 @@ public class ProgresoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         this.listener = listener;
     }
 
-    public void actualizar(List<Carrera> carreras) {
+    /**
+     * Agrupa la lista por secciones según la granularidad elegida arriba.
+     * "Semana" ya viene acotada a una sola semana por el navegador de
+     * período (arriba de la lista), así que no necesita sub-encabezados.
+     * "Mes" se subdivide en semanas calendario (lunes a domingo) y "Año" en
+     * meses. Cada fila de carrera ya trae su propia fecha corta en la
+     * segunda línea, así que no hace falta bajar a nivel de día.
+     */
+    public void actualizar(List<Carrera> carreras, String periodo) {
         filas.clear();
+        boolean agrupar = !"semana".equals(periodo);
         String headerActual = null;
-        java.util.Date hoy = new java.util.Date();
 
         for (Carrera carrera : carreras) {
-            java.util.Date fecha = DateUtils.parseIso(carrera.getIniciadaEn());
-            String header = etiquetaDia(fecha, hoy);
-            if (!header.equals(headerActual)) {
-                filas.add(new Fila(header));
-                headerActual = header;
+            if (agrupar) {
+                java.util.Date fecha = DateUtils.parseIso(carrera.getIniciadaEn());
+                String header = etiquetaSeccion(fecha, periodo);
+                if (!header.equals(headerActual)) {
+                    filas.add(new Fila(header));
+                    headerActual = header;
+                }
             }
             filas.add(new Fila(carrera));
         }
@@ -71,18 +81,34 @@ public class ProgresoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         return filas.isEmpty();
     }
 
-    private String etiquetaDia(java.util.Date fecha, java.util.Date hoy) {
+    private String etiquetaSeccion(java.util.Date fecha, String periodo) {
         if (fecha == null) return "";
-        if (DateUtils.diaLocal(fecha).equals(DateUtils.diaLocal(hoy))) {
-            return "Hoy";
+        if ("anio".equals(periodo)) {
+            return capitalizar(new SimpleDateFormat("MMMM", new Locale("es")).format(fecha));
         }
-        java.util.Calendar ayer = java.util.Calendar.getInstance();
-        ayer.setTime(hoy);
-        ayer.add(java.util.Calendar.DAY_OF_MONTH, -1);
-        if (DateUtils.diaLocal(fecha).equals(DateUtils.diaLocal(ayer.getTime()))) {
-            return "Ayer";
-        }
-        return new SimpleDateFormat("d 'de' MMMM", new Locale("es")).format(fecha);
+        return etiquetaSemanaDelMes(fecha);
+    }
+
+    private String etiquetaSemanaDelMes(java.util.Date fecha) {
+        java.util.Calendar lunes = java.util.Calendar.getInstance();
+        lunes.setTime(fecha);
+        lunes.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        lunes.set(java.util.Calendar.MINUTE, 0);
+        lunes.set(java.util.Calendar.SECOND, 0);
+        lunes.set(java.util.Calendar.MILLISECOND, 0);
+        int diaSemana = lunes.get(java.util.Calendar.DAY_OF_WEEK);
+        int diasDesdeElLunes = (diaSemana == java.util.Calendar.SUNDAY) ? 6 : diaSemana - java.util.Calendar.MONDAY;
+        lunes.add(java.util.Calendar.DAY_OF_MONTH, -diasDesdeElLunes);
+
+        java.util.Calendar domingo = (java.util.Calendar) lunes.clone();
+        domingo.add(java.util.Calendar.DAY_OF_MONTH, 6);
+
+        return DateUtils.fechaCorta(lunes.getTime()) + " - " + DateUtils.fechaCorta(domingo.getTime());
+    }
+
+    private String capitalizar(String texto) {
+        if (texto == null || texto.isEmpty()) return texto;
+        return Character.toUpperCase(texto.charAt(0)) + texto.substring(1);
     }
 
     @Override
@@ -112,9 +138,11 @@ public class ProgresoAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 
             java.util.Date fecha = DateUtils.parseIso(carrera.getIniciadaEn());
             String hora = fecha != null ? new SimpleDateFormat("h:mm a", Locale.US).format(fecha) : "";
+            String fechaCorta = DateUtils.fechaCorta(fecha);
             android.content.Context context = vh.itemView.getContext();
             vh.textDetalle.setText(
-                    UnidadesUtils.formatear(context, UnidadesUtils.parseKm(carrera.getDistanciaKm()), 2) + " · "
+                    (fechaCorta.isEmpty() ? "" : fechaCorta + " · ")
+                    + UnidadesUtils.formatear(context, UnidadesUtils.parseKm(carrera.getDistanciaKm()), 2) + " · "
                     + FormatoUtils.formatearDuracion(carrera.getDuracionSeg()) + " · " + hora);
 
             vh.itemView.setOnClickListener(v -> {

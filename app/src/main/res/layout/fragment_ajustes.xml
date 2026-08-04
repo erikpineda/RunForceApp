@@ -73,6 +73,36 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/rowCambiarPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_card_flat"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        app:layout_constraintTop_toBottomOf="@id/rowCuenta">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/inter_regular"
+            android:text="Cambiar contraseña"
+            android:textColor="@color/rf_text"
+            android:textSize="12.5sp" />
+
+        <ImageView
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_chevron_right" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/rowNotificacionesPush"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -81,7 +111,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="14dp"
-        app:layout_constraintTop_toBottomOf="@id/rowCuenta">
+        app:layout_constraintTop_toBottomOf="@id/rowCambiarPassword">
 
         <TextView
             android:layout_width="0dp"

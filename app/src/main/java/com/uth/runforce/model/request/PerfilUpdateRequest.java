@@ -12,9 +12,13 @@ public class PerfilUpdateRequest {
     @SerializedName("peso_kg")
     private final String pesoKg;
 
-    public PerfilUpdateRequest(String nombreCompleto, String pais, String pesoKg) {
+    @SerializedName("meta_semanal_km")
+    private final String metaSemanalKm;
+
+    public PerfilUpdateRequest(String nombreCompleto, String pais, String pesoKg, String metaSemanalKm) {
         this.nombreCompleto = nombreCompleto;
         this.pais = pais;
         this.pesoKg = pesoKg;
+        this.metaSemanalKm = metaSemanalKm;
     }
 }

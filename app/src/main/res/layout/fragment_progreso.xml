@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/swipeRefresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -66,11 +67,70 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_flat"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="4dp">
+
+            <ImageView
+                android:id="@+id/btnPeriodoAnterior"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/periodo_anterior"
+                android:padding="8dp"
+                android:src="@drawable/ic_chevron_left" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textPeriodoActual"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/rf_text"
+                    android:textSize="13sp"
+                    tools:text="Esta semana" />
+
+                <TextView
+                    android:id="@+id/textPeriodoRango"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:fontFamily="@font/inter_regular"
+                    android:textColor="@color/rf_dim"
+                    android:textSize="10sp"
+                    android:visibility="gone"
+                    tools:text="28 jul - 3 ago" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnPeriodoSiguiente"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="@string/periodo_siguiente"
+                android:padding="8dp"
+                android:src="@drawable/ic_chevron_right" />
+
+        </LinearLayout>
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerProgreso"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:layout_marginTop="14dp"
             android:clipToPadding="false"
             android:paddingBottom="12dp" />
 
@@ -79,6 +139,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:layout_marginTop="14dp"
             android:fontFamily="@font/inter_regular"
             android:gravity="center"
             android:text="No registras carreras en este periodo."

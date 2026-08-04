@@ -176,6 +176,13 @@ public class MainActivity extends AppCompatActivity {
 
     private void onSessionExpired() {
         runOnUiThread(() -> {
+            // Con varios requests en paralelo, el refresh puede fallar más de una vez
+            // casi al mismo tiempo (ver el javadoc de TokenAuthenticator) — evita
+            // navegar/mostrar el banner repetido si ya estamos en el login.
+            if (navController.getCurrentDestination() != null
+                    && navController.getCurrentDestination().getId() == R.id.loginFragment) {
+                return;
+            }
             NotificationBanner.showError(this, "Tu sesión expiró. Inicia sesión de nuevo.");
             NavOptions options = new NavOptions.Builder()
                     .setPopUpTo(R.id.nav_graph, true)

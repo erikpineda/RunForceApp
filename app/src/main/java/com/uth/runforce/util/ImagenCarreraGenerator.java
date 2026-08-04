@@ -4,9 +4,11 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 
 import androidx.core.content.res.ResourcesCompat;
@@ -33,10 +35,16 @@ public final class ImagenCarreraGenerator {
     }
 
     public static File generar(Context context, String titulo, double distanciaKm, long duracionSeg,
-                                int ritmoSegKm, int calorias, List<PuntoRuta> puntos) throws IOException {
+                                int ritmoSegKm, int calorias, List<PuntoRuta> puntos,
+                                Bitmap mapaCapturado) throws IOException {
         Bitmap bitmap = Bitmap.createBitmap(ANCHO, ALTO, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
-        canvas.drawColor(Color.parseColor("#0E1013"));
+
+        // El mapa (la captura real del fragmento, o si no hay, un boceto de
+        // la ruta) cubre toda la tarjeta como fondo; los datos van encima,
+        // sin paneles opacos detrás, sobre un degradado para que se lean.
+        dibujarFondoMapa(canvas, puntos, mapaCapturado);
+        dibujarScrims(canvas);
 
         Typeface barlowExtraBold = ResourcesCompat.getFont(context, R.font.barlow_condensed_extrabold);
         Typeface barlowBold = ResourcesCompat.getFont(context, R.font.barlow_condensed_bold);
@@ -54,9 +62,6 @@ public final class ImagenCarreraGenerator {
         // Título de la carrera
         Paint tituloPaint = crearPaint(barlowBold, 40f, textoClaro);
         canvas.drawText(recortar(titulo, 28), 70, 175, tituloPaint);
-
-        // Boceto de la ruta
-        dibujarBocetoRuta(canvas, puntos, accent, 70, 230, ANCHO - 70, 630);
 
         // Distancia grande
         Paint kmPaint = crearPaint(barlowExtraBold, 190f, textoClaro);
@@ -84,7 +89,10 @@ public final class ImagenCarreraGenerator {
         if (!carpeta.exists()) {
             carpeta.mkdirs();
         }
-        File archivo = new File(carpeta, "carrera_compartida.png");
+        // Nombre único por captura: evita que la app receptora (o su
+        // caché de miniaturas) reutilice una vista previa de una imagen
+        // anterior compartida con el mismo nombre de archivo.
+        File archivo = new File(carpeta, "carrera_compartida_" + System.currentTimeMillis() + ".png");
         try (FileOutputStream out = new FileOutputStream(archivo)) {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
         }
@@ -98,13 +106,43 @@ public final class ImagenCarreraGenerator {
         canvas.drawText(etiqueta, x, yLabel, crearPaint(fuenteLabel, 20f, colorLabel));
     }
 
-    private static void dibujarBocetoRuta(Canvas canvas, List<PuntoRuta> puntos, int color,
-                                           float left, float top, float right, float bottom) {
-        Paint fondo = new Paint(Paint.ANTI_ALIAS_FLAG);
-        fondo.setColor(Color.parseColor("#12151A"));
-        RectF area = new RectF(left, top, right, bottom);
-        canvas.drawRoundRect(area, 28f, 28f, fondo);
+    private static void dibujarFondoMapa(Canvas canvas, List<PuntoRuta> puntos, Bitmap mapaCapturado) {
+        canvas.drawColor(Color.parseColor("#0E1013"));
 
+        if (mapaCapturado != null) {
+            // "contain": se muestra el mapa completo tal como quedó en pantalla
+            // (con la ruta ya encuadrada por la cámara), sin recortarlo, aunque
+            // queden franjas del fondo oscuro a los lados.
+            float escala = Math.min((float) ANCHO / mapaCapturado.getWidth(), (float) ALTO / mapaCapturado.getHeight());
+            float anchoEscalado = mapaCapturado.getWidth() * escala;
+            float altoEscalado = mapaCapturado.getHeight() * escala;
+            float dx = (ANCHO - anchoEscalado) / 2f;
+            float dy = (ALTO - altoEscalado) / 2f;
+            canvas.drawBitmap(mapaCapturado, null, new RectF(dx, dy, dx + anchoEscalado, dy + altoEscalado), null);
+            return;
+        }
+
+        dibujarBocetoRuta(canvas, puntos, Color.parseColor("#C6FF3D"));
+    }
+
+    /**
+     * Degradados oscuros arriba y abajo (no paneles opacos) para que el
+     * título y las métricas se lean encima del mapa sin taparlo.
+     */
+    private static void dibujarScrims(Canvas canvas) {
+        Paint scrimSuperior = new Paint();
+        scrimSuperior.setShader(new LinearGradient(0, 0, 0, 260,
+                Color.argb(190, 8, 10, 12), Color.argb(0, 8, 10, 12), Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, ANCHO, 260, scrimSuperior);
+
+        float inicioInferior = ALTO - 620;
+        Paint scrimInferior = new Paint();
+        scrimInferior.setShader(new LinearGradient(0, inicioInferior, 0, ALTO,
+                Color.argb(0, 8, 10, 12), Color.argb(225, 8, 10, 12), Shader.TileMode.CLAMP));
+        canvas.drawRect(0, inicioInferior, ANCHO, ALTO, scrimInferior);
+    }
+
+    private static void dibujarBocetoRuta(Canvas canvas, List<PuntoRuta> puntos, int color) {
         if (puntos == null || puntos.size() < 2) {
             return;
         }
@@ -120,16 +158,16 @@ public final class ImagenCarreraGenerator {
         double rangoLat = Math.max(maxLat - minLat, 0.0001);
         double rangoLng = Math.max(maxLng - minLng, 0.0001);
 
-        float padding = 60f;
-        float anchoDisp = area.width() - padding * 2;
-        float altoDisp = area.height() - padding * 2;
+        float padding = 140f;
+        float anchoDisp = ANCHO - padding * 2;
+        float altoDisp = ALTO - padding * 2;
 
         Path path = new Path();
         for (int i = 0; i < puntos.size(); i++) {
             PuntoRuta p = puntos.get(i);
-            float x = area.left + padding + (float) ((p.getLng() - minLng) / rangoLng) * anchoDisp;
+            float x = padding + (float) ((p.getLng() - minLng) / rangoLng) * anchoDisp;
             float yNorm = (float) ((p.getLat() - minLat) / rangoLat);
-            float y = area.bottom - padding - yNorm * altoDisp;
+            float y = ALTO - padding - yNorm * altoDisp;
             if (i == 0) {
                 path.moveTo(x, y);
             } else {

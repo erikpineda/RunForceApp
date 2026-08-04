@@ -17,6 +17,9 @@ public class Usuario {
     @SerializedName("peso_kg")
     private String pesoKg;
 
+    @SerializedName("meta_semanal_km")
+    private String metaSemanalKm;
+
     private String provider;
     private String estado;
 
@@ -45,6 +48,10 @@ public class Usuario {
 
     public String getPesoKg() {
         return pesoKg;
+    }
+
+    public String getMetaSemanalKm() {
+        return metaSemanalKm;
     }
 
     public String getProvider() {

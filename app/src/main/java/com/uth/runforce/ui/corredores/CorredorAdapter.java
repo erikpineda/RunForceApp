@@ -1,18 +1,23 @@
 package com.uth.runforce.ui.corredores;
 
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.bitmap.CircleCrop;
 import com.uth.runforce.R;
 import com.uth.runforce.data.PaisesCache;
 import com.uth.runforce.model.Corredor;
 import com.uth.runforce.model.Pais;
+import com.uth.runforce.network.ApiClient;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -72,6 +77,7 @@ public class CorredorAdapter extends RecyclerView.Adapter<CorredorAdapter.ViewHo
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Corredor corredor = corredores.get(position);
         holder.textIniciales.setText(corredor.iniciales());
+        mostrarFoto(holder, corredor.getFotoUrl());
         holder.textNombre.setText(corredor.getNombreCompleto());
         Pais pais = PaisesCache.buscarPorCodigo(corredor.getPais());
         holder.textPais.setText(pais != null ? pais.getNombre() : corredor.getPais());
@@ -89,6 +95,19 @@ public class CorredorAdapter extends RecyclerView.Adapter<CorredorAdapter.ViewHo
         });
     }
 
+    private void mostrarFoto(ViewHolder holder, String fotoUrl) {
+        if (TextUtils.isEmpty(fotoUrl)) {
+            holder.imgFoto.setVisibility(View.GONE);
+            Glide.with(holder.itemView).clear(holder.imgFoto);
+            return;
+        }
+        holder.imgFoto.setVisibility(View.VISIBLE);
+        Glide.with(holder.itemView)
+                .load(ApiClient.urlAbsoluta(fotoUrl))
+                .transform(new CircleCrop())
+                .into(holder.imgFoto);
+    }
+
     @Override
     public int getItemCount() {
         return corredores.size();
@@ -96,6 +115,7 @@ public class CorredorAdapter extends RecyclerView.Adapter<CorredorAdapter.ViewHo
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView textIniciales;
+        final ImageView imgFoto;
         final TextView textNombre;
         final TextView textPais;
         final TextView chipAgregar;
@@ -103,6 +123,7 @@ public class CorredorAdapter extends RecyclerView.Adapter<CorredorAdapter.ViewHo
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             textIniciales = itemView.findViewById(R.id.textIniciales);
+            imgFoto = itemView.findViewById(R.id.imgFoto);
             textNombre = itemView.findViewById(R.id.textNombre);
             textPais = itemView.findViewById(R.id.textPais);
             chipAgregar = itemView.findViewById(R.id.chipAgregar);

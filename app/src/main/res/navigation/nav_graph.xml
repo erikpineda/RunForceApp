@@ -123,6 +123,11 @@
             app:destination="@id/notificacionesFragment"
             app:enterAnim="@anim/nav_fade_in"
             app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_home_to_detalleActividad"
+            app:destination="@id/detalleActividadFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
     </fragment>
 
     <fragment
@@ -181,7 +186,18 @@
             app:destination="@id/editarPerfilFragment"
             app:enterAnim="@anim/nav_fade_in"
             app:exitAnim="@anim/nav_fade_out" />
+        <action
+            android:id="@+id/action_ajustes_to_cambiarPassword"
+            app:destination="@id/cambiarPasswordFragment"
+            app:enterAnim="@anim/nav_fade_in"
+            app:exitAnim="@anim/nav_fade_out" />
     </fragment>
+
+    <fragment
+        android:id="@+id/cambiarPasswordFragment"
+        android:name="com.uth.runforce.ui.ajustes.CambiarPasswordFragment"
+        android:label="Cambiar contraseña"
+        tools:layout="@layout/fragment_cambiar_password" />
 
     <fragment
         android:id="@+id/corredoresFragment"

@@ -9,16 +9,29 @@
     android:orientation="horizontal"
     android:padding="11dp">
 
-    <TextView
-        android:id="@+id/textIniciales"
+    <FrameLayout
         android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="@drawable/bg_icon_circle_surface2"
-        android:fontFamily="@font/barlow_condensed_bold"
-        android:gravity="center"
-        android:textColor="@color/rf_text"
-        android:textSize="12sp"
-        tools:text="JR" />
+        android:layout_height="36dp">
+
+        <TextView
+            android:id="@+id/textIniciales"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_icon_circle_surface2"
+            android:fontFamily="@font/barlow_condensed_bold"
+            android:gravity="center"
+            android:textColor="@color/rf_text"
+            android:textSize="12sp"
+            tools:text="JR" />
+
+        <ImageView
+            android:id="@+id/imgFoto"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"

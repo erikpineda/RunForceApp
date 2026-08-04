@@ -188,6 +188,46 @@
             android:textColor="@color/rf_dim"
             android:textSize="10sp" />
 
+        <TextView
+            style="@style/RunForce.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:text="Racha semanal (km por semana) — opcional" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_field"
+            android:orientation="horizontal"
+            android:paddingHorizontal="13dp">
+
+            <EditText
+                android:id="@+id/inputRachaSemanal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@null"
+                android:fontFamily="@font/inter_regular"
+                android:hint="25.0"
+                android:inputType="numberDecimal"
+                android:maxLines="1"
+                android:paddingVertical="11dp"
+                android:textColor="@color/rf_text"
+                android:textColorHint="@color/rf_dim"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/inter_regular"
+            android:text="Cuántos kilómetros quieres correr por semana para mantener tu racha."
+            android:textColor="@color/rf_dim"
+            android:textSize="10sp" />
+
         <Button
             android:id="@+id/btnGuardar"
             style="@style/RunForce.Button.Primary"

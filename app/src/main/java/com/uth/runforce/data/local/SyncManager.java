@@ -30,17 +30,25 @@ public final class SyncManager {
     private SyncManager() {
     }
 
-    public static void sincronizarPendientes(Context context, OnSyncCompleteListener listener) {
+    public static synchronized void sincronizarPendientes(Context context, OnSyncCompleteListener listener) {
         if (sincronizando) {
             return;
         }
+        // Se marca ANTES de la consulta a la base de datos (que es async, en otro hilo)
+        // y no después de que responda: Resumen de carrera navega a Inicio apenas guarda
+        // localmente, y ambas pantallas llaman a este método casi al mismo tiempo. Si el
+        // flag se ponía en true solo dentro del callback de obtenerPendientes, las dos
+        // llamadas alcanzaban a pasar el chequeo "sincronizando == false" antes de que la
+        // primera consulta respondiera, y las dos subían la misma carrera pendiente al
+        // backend por separado — de ahí el registro duplicado.
+        sincronizando = true;
         Context appContext = context.getApplicationContext();
         CarreraLocalRepository repo = new CarreraLocalRepository(appContext);
         repo.obtenerPendientes(pendientes -> {
             if (pendientes.isEmpty()) {
+                sincronizando = false;
                 return;
             }
-            sincronizando = true;
             sincronizarUnaPorUna(appContext, repo, pendientes, 0, 0, listener);
         });
     }
